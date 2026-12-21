@@ -1,0 +1,61 @@
+.love-page {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff8f2 0%, #ffede3 100%);
+}
+
+.drawing-stage {
+  position: relative;
+  width: min(660px, 86vw);
+}
+
+.love-drawing {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.trail {
+  fill: none;
+  stroke: #ed171b;
+  stroke-width: 2.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-line 3s linear forwards;
+}
+
+.travel-dot {
+  fill: #f2181d;
+}
+
+.static-dot {
+  display: none;
+  fill: #f2181d;
+  filter: drop-shadow(0 0 4px #f2181d);
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trail {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .travel-dot {
+    display: none;
+  }
+
+  .static-dot {
+    display: block;
+  }
+}

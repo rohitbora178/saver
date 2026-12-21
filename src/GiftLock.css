@@ -1,0 +1,198 @@
+.gift-lock-page {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 48px 20px;
+  place-items: center;
+  background: #fff9f5;
+  color: #382720;
+}
+
+.gift-lock-card {
+  width: min(100%, 504px);
+  text-align: center;
+}
+
+.gift-envelope {
+  display: block;
+  width: min(240px, 62vw);
+  margin: 0 auto 20px;
+  overflow: visible;
+}
+
+.envelope-paper {
+  fill: #fff;
+  stroke: #f0d7c6;
+  stroke-width: 2.5;
+}
+
+.envelope-flap {
+  fill: none;
+  stroke: #f0d7c6;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lock-disc {
+  fill: #c9431d;
+}
+
+.lock-body,
+.lock-shackle {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gift-eyebrow {
+  margin: 0 0 20px;
+  color: #c9431d;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.gift-lock-card h1 {
+  margin: 0;
+  font-size: clamp(32px, 6vw, 44px);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.gift-description {
+  margin: 23px 0 28px;
+  color: #816d63;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.gift-pin-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gift-pin-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.gift-pin-inputs input {
+  width: 72px;
+  height: 80px;
+  border: 1px solid #f0d7c6;
+  border-radius: 14px;
+  outline: none;
+  background: #fff;
+  color: #382720;
+  font: inherit;
+  font-size: 30px;
+  text-align: center;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.gift-pin-inputs input:focus {
+  border-color: #c9431d;
+  box-shadow: 0 0 0 3px rgb(201 67 29 / 12%);
+}
+
+.gift-ask {
+  margin: 23px 0 21px;
+  color: #816d63;
+  font-size: 15px;
+}
+
+.gift-hint {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 0 14px;
+  border-radius: 11px;
+  background: #fff0e9;
+  color: #604d43;
+  font-size: 14px;
+  text-align: left;
+}
+
+.gift-hint svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.gift-open-button {
+  width: 100%;
+  min-height: 62px;
+  border: 0;
+  border-radius: 13px;
+  background: #c9431d;
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.gift-open-button:hover {
+  transform: translateY(-1px);
+  background: #b63816;
+}
+
+.gift-open-button:focus-visible {
+  outline: 3px solid rgb(201 67 29 / 30%);
+  outline-offset: 3px;
+}
+
+.gift-feedback {
+  min-height: 20px;
+  margin: 10px 0 0;
+  color: #a63b21;
+  font-size: 13px;
+}
+
+.gift-feedback.is-success {
+  color: #36734b;
+}
+
+@media (max-width: 420px) {
+  .gift-lock-page {
+    padding: 32px 18px;
+  }
+
+  .gift-pin-inputs {
+    gap: 9px;
+  }
+
+  .gift-pin-inputs input {
+    width: min(18vw, 66px);
+    height: 72px;
+  }
+
+  .gift-description {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-pin-inputs input,
+  .gift-open-button {
+    transition: none;
+  }
+}
