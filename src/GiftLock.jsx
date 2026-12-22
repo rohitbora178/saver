@@ -1,129 +1,177 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import './GiftLock.css'
 
-const GIFT_PIN = '1036'
+const PASSCODE = '1111'
+
+const photos = [
+  {
+    src: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1000&q=85',
+    alt: 'A smiling woman in soft golden light',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1000&q=85',
+    alt: 'A colorful birthday surprise with balloons',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1000&q=85',
+    alt: 'A stylish birthday portrait',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1000&q=85',
+    alt: 'A festive birthday celebration',
+  },
+]
+
+const initialPhoto = {
+  src: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85',
+  alt: 'A warm portrait for a special birthday',
+}
+
+const keypadRows = [
+  ['1', '2', '3'],
+  ['4', '5', '6'],
+  ['7', '8', '9'],
+  ['*', '0', '#'],
+]
 
 function GiftLock() {
-  const [digits, setDigits] = useState(['', '', '', ''])
-  const [feedback, setFeedback] = useState('')
-  const [isUnlocked, setIsUnlocked] = useState(false)
-  const inputs = useRef([])
+  const [passcode, setPasscode] = useState('')
+  const [message, setMessage] = useState('')
+  const [unlocked, setUnlocked] = useState(false)
+  const [photoIndex, setPhotoIndex] = useState(-1)
+  const photo = photoIndex < 0 ? initialPhoto : photos[photoIndex]
 
-  function updateDigit(index, value) {
-    const digit = value.replace(/\D/g, '').slice(-1)
-    setDigits((current) => {
-      const next = [...current]
-      next[index] = digit
-      return next
-    })
-    setFeedback('')
-    setIsUnlocked(false)
-
-    if (digit && index < inputs.current.length - 1) {
-      inputs.current[index + 1]?.focus()
-    }
+  const addDigit = (digit) => {
+    if (unlocked || passcode.length >= 4) return
+    setPasscode((current) => `${current}${digit}`)
+    setPhotoIndex((current) => (current + 1) % photos.length)
+    setMessage('')
   }
 
-  function handleKeyDown(index, event) {
-    if (event.key === 'Backspace' && !digits[index] && index > 0) {
-      inputs.current[index - 1]?.focus()
-    }
-
-    if (event.key === 'ArrowLeft' && index > 0) {
-      inputs.current[index - 1]?.focus()
-    }
-
-    if (event.key === 'ArrowRight' && index < inputs.current.length - 1) {
-      inputs.current[index + 1]?.focus()
-    }
+  const deleteDigit = () => {
+    if (unlocked) return
+    setPasscode((current) => current.slice(0, -1))
+    setMessage('')
   }
 
-  function handleSubmit(event) {
-    event.preventDefault()
+  const clearPasscode = () => {
+    if (unlocked) return
+    setPasscode('')
+    setMessage('')
+  }
 
-    if (digits.some((digit) => !digit)) {
-      setFeedback('Please enter all four digits.')
+  const submitPasscode = () => {
+    if (unlocked) return
+    if (passcode.length !== 4) {
+      setMessage('Please enter all 4 digits.')
       return
     }
-
-    if (digits.join('') !== GIFT_PIN) {
-      setFeedback('That PIN is incorrect. Please try again.')
-      setIsUnlocked(false)
+    if (passcode === PASSCODE) {
+      setUnlocked(true)
+      setMessage('You did it! Your birthday surprise is unlocked.')
       return
     }
-    
-    setIsUnlocked(true)
+    setMessage('That code didn’t open your surprise. Try again!')
+  }
+
+  const handleKeyDown = (event) => {
+    if (/^[0-9]$/.test(event.key)) {
+      event.preventDefault()
+      addDigit(event.key)
+    } else if (event.key === 'Backspace') {
+      event.preventDefault()
+      deleteDigit()
+    } else if (event.key === '*') {
+      event.preventDefault()
+      clearPasscode()
+    } else if (event.key === '#') {
+      event.preventDefault()
+      deleteDigit()
+    } else if (event.key === 'Escape') {
+      clearPasscode()
+    } else if (event.key === 'Enter') {
+      event.preventDefault()
+      submitPasscode()
+    }
   }
 
   return (
-    <main className="gift-lock-page">
-      <section className="gift-lock-card" aria-labelledby="gift-title">
-        <svg
-          className="gift-envelope"
-          viewBox="0 0 240 160"
-          role="img"
-          aria-label="Locked envelope"
-        >
-          <rect
-            className="envelope-paper"
-            x="7"
-            y="7"
-            width="226"
-            height="146"
-            rx="12"
-          />
-          <path className="envelope-flap" d="M 9 17 L 120 96 L 231 17" />
-          <circle className="lock-disc" cx="120" cy="96" r="31" />
-          <rect className="lock-body" x="107" y="94" width="26" height="19" rx="2" />
-          <path className="lock-shackle" d="M 111 94 V 88 A 9 9 0 0 1 129 88 V 94" />
-        </svg>
+    <main className="gift-lock-page" onKeyDown={handleKeyDown}>
+      <div className="gift-lock-layout">
+        <section className="birthday-photo" aria-label="Birthday photo">
+          <div className="balloon-cluster" aria-hidden="true">
+            <span className="balloon balloon-one" />
+            <span className="balloon balloon-two" />
+            <span className="balloon balloon-three" />
+            <span className="balloon balloon-four" />
+          </div>
+          <div className="polaroid">
+            <span className="photo-tape" aria-hidden="true" />
+            <img
+              key={photo.src}
+              className="polaroid-image"
+              src={photo.src}
+              alt={photo.alt}
+            />
+            <p className="polaroid-caption">It’s your special day!</p>
+          </div>
+          <span className="celebration-glasses" aria-hidden="true">
+            🥂
+          </span>
+        </section>
 
-        <p className="gift-eyebrow">A PRIVATE GIFT</p>
-        <h1 id="gift-title">For Shraddha</h1>
-        <p className="gift-description">
-          Rohit locked this gift. Enter the 4-digit PIN to open it.
-        </p>
+        <section className="passcode-panel" aria-labelledby="passcode-title">
+          <p className="passcode-eyebrow">A little something for you <span aria-hidden="true">✦</span></p>
+          <h1 id="passcode-title">
+            {unlocked ? 'Surprise unlocked!' : 'Enter a passcode'}
+          </h1>
 
-        <form className="gift-pin-form" onSubmit={handleSubmit}>
-          <div className="gift-pin-inputs" aria-label="Enter your 4-digit PIN">
-            {digits.map((digit, index) => (
-              <input
-                key={`pin-${index}`}
-                ref={(element) => {
-                  inputs.current[index] = element
-                }}
-                aria-label={`PIN digit ${index + 1}`}
-                autoComplete={index === 0 ? 'one-time-code' : 'off'}
-                inputMode="numeric"
-                maxLength={1}
-                pattern="[0-9]"
-                type="text"
-                value={digit}
-                onChange={(event) => updateDigit(index, event.target.value)}
-                onKeyDown={(event) => handleKeyDown(index, event)}
-              />
+          <div
+            className="passcode-display"
+            aria-label={`${passcode.length} of 4 digits entered`}
+            aria-live="polite"
+          >
+            {Array.from({ length: 4 }, (_, index) => (
+              <span className="passcode-slot" key={index}>
+                {passcode[index] || ''}
+              </span>
             ))}
           </div>
 
-          <p className="gift-ask">Ask Rohit if you do not have it.</p>
-          <p className="gift-hint">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 18h6m-5 3h4m-2-20a7 7 0 0 0-4 12.7c.8.6 1.3 1.5 1.4 2.3h5.2c.1-.8.6-1.7 1.4-2.3A7 7 0 0 0 12 1Z" />
-            </svg>
-            <span>Hint from Rohit: wedding date</span>
-          </p>
-          <button className="gift-open-button" type="submit">
-            Open the gift
-          </button>
-          <p
-            className={`gift-feedback${isUnlocked ? ' is-success' : ''}`}
-            role="status"
-            aria-live="polite"
+          <div className="number-pad" aria-label="Passcode keypad">
+            {keypadRows.flat().map((key) => (
+              <button
+                className="number-key"
+                type="button"
+                key={key}
+                onClick={() => {
+                  if (key === '*') clearPasscode()
+                  else if (key === '#') deleteDigit()
+                  else addDigit(key)
+                }}
+                aria-label={
+                  key === '*' ? 'Clear passcode' : key === '#' ? 'Delete last digit' : key
+                }
+                disabled={unlocked || (passcode.length === 4 && key !== '*' && key !== '#')}
+              >
+                {key}
+              </button>
+            ))}
+          </div>
+
+          <button
+            className="enter-button"
+            type="button"
+            onClick={submitPasscode}
+            disabled={unlocked}
           >
-            {feedback}
+            {unlocked ? 'Unlocked' : 'Enter'}
+          </button>
+          <p className={`passcode-message${message && !unlocked ? ' is-error' : ''}`} role="status">
+            {message || 'Hint: enter your 4-digit birthday code ✨'}
           </p>
-        </form>
-      </section>
+        </section>
+      </div>
     </main>
   )
 }
