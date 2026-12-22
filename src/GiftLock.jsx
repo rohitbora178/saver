@@ -31,20 +31,18 @@ const keypadRows = [
   ['1', '2', '3'],
   ['4', '5', '6'],
   ['7', '8', '9'],
-  ['*', '0', '#'],
+  ['*', '0', '×'],
 ]
 
 function GiftLock() {
   const [passcode, setPasscode] = useState('')
   const [message, setMessage] = useState('')
   const [unlocked, setUnlocked] = useState(false)
-  const [photoIndex, setPhotoIndex] = useState(-1)
-  const photo = photoIndex < 0 ? initialPhoto : photos[photoIndex]
+  const photo = passcode.length === 0 ? initialPhoto : photos[passcode.length - 1]
 
   const addDigit = (digit) => {
     if (unlocked || passcode.length >= 4) return
     setPasscode((current) => `${current}${digit}`)
-    setPhotoIndex((current) => (current + 1) % photos.length)
     setMessage('')
   }
 
@@ -84,7 +82,7 @@ function GiftLock() {
     } else if (event.key === '*') {
       event.preventDefault()
       clearPasscode()
-    } else if (event.key === '#') {
+    } else if (event.key === '#' || event.key.toLowerCase() === 'x') {
       event.preventDefault()
       deleteDigit()
     } else if (event.key === 'Escape') {
@@ -146,13 +144,13 @@ function GiftLock() {
                 key={key}
                 onClick={() => {
                   if (key === '*') clearPasscode()
-                  else if (key === '#') deleteDigit()
+                  else if (key === '×') deleteDigit()
                   else addDigit(key)
                 }}
                 aria-label={
-                  key === '*' ? 'Clear passcode' : key === '#' ? 'Delete last digit' : key
+                  key === '*' ? 'Clear passcode' : key === '×' ? 'Delete last digit' : key
                 }
-                disabled={unlocked || (passcode.length === 4 && key !== '*' && key !== '#')}
+                disabled={unlocked || (passcode.length === 4 && key !== '*' && key !== '×')}
               >
                 {key}
               </button>
