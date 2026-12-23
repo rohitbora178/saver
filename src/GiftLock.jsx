@@ -36,7 +36,7 @@ const keypadRows = [
   ['*', '0', '×'],
 ]
 
-function GiftLock() {
+function GiftLock({ onUnlock }) {
   const [passcode, setPasscode] = useState('')
   const [message, setMessage] = useState('')
   const [unlocked, setUnlocked] = useState(false)
@@ -68,7 +68,7 @@ function GiftLock() {
     }
     if (passcode === PASSCODE) {
       setUnlocked(true)
-      setMessage('You did it! Your birthday surprise is unlocked.')
+      onUnlock()
       return
     }
     setMessage('That code didn’t open your surprise. Try again!')

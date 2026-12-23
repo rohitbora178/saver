@@ -1,0 +1,338 @@
+.birthday-loading-page {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(222, 164, 93, 0.19) 0 3px, transparent 4px),
+    radial-gradient(circle at 83% 24%, rgba(198, 95, 83, 0.16) 0 4px, transparent 5px),
+    radial-gradient(circle at 76% 78%, rgba(222, 164, 93, 0.2) 0 3px, transparent 4px),
+    radial-gradient(ellipse at 50% 20%, rgba(255, 224, 197, 0.82), transparent 48%),
+    linear-gradient(135deg, #fff8f1, #fff1ed);
+  background-size: 180px 180px, 220px 220px, 170px 170px, auto, auto;
+  color: #75420f;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.birthday-loading-page::before,
+.birthday-loading-page::after {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(186, 134, 72, 0.15);
+  border-radius: 50%;
+  content: '';
+  animation: loader-orbit 8s linear infinite;
+}
+
+.birthday-loading-page::before {
+  top: -160px;
+  left: -115px;
+  box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.12), 0 0 0 59px rgba(255, 255, 255, 0.08);
+}
+
+.birthday-loading-page::after {
+  right: -140px;
+  bottom: -165px;
+  width: 360px;
+  height: 360px;
+  animation-direction: reverse;
+}
+
+.birthday-loading-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100%, 470px);
+  min-height: 500px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 35px 30px;
+  overflow: hidden;
+  border: 1px solid rgba(181, 126, 58, 0.22);
+  border-radius: 36px;
+  background: rgba(255, 255, 255, 0.89);
+  box-shadow: 0 26px 80px rgba(112, 64, 15, 0.15);
+  text-align: center;
+  animation: loading-card-appear 550ms cubic-bezier(0.18, 0.75, 0.3, 1.15) both;
+}
+
+.loading-portrait {
+  position: relative;
+  z-index: 2;
+  width: 148px;
+  margin: 0 0 12px;
+  padding: 9px 9px 14px;
+  transform: rotate(-5deg);
+  background: #fffefa;
+  box-shadow: 0 12px 28px rgba(93, 60, 27, 0.2);
+  animation: loader-photo-float 1.8s ease-in-out infinite alternate;
+}
+
+.loading-portrait > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.86;
+  object-fit: cover;
+  object-position: center 34%;
+  background: #f6e3d5;
+}
+
+.loading-photo-tape {
+  position: absolute;
+  z-index: 3;
+  top: -9px;
+  left: 50%;
+  width: 70px;
+  height: 20px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(255, 226, 174, 0.9);
+}
+
+.loading-heart {
+  position: absolute;
+  right: -13px;
+  bottom: -11px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  transform: rotate(10deg);
+  border: 3px solid #fffefa;
+  border-radius: 50%;
+  background: #c75a56;
+  color: white;
+  font: 18px Arial, Helvetica, sans-serif;
+  box-shadow: 0 3px 10px rgba(93, 60, 27, 0.16);
+}
+
+.loading-decoration {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.loading-decoration img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.loader-balloon-bunch {
+  position: absolute;
+  z-index: 2;
+  top: 14%;
+  right: 2%;
+  width: 132px;
+  height: 178px;
+  animation: loader-balloon-float 1.2s ease-in-out infinite alternate;
+}
+
+.loader-balloon-bunch span {
+  position: absolute;
+  width: 40px;
+  height: 53px;
+  border-radius: 50% 50% 46% 46%;
+  box-shadow: inset -6px -5px 9px rgba(84, 49, 31, 0.15), 0 7px 12px rgba(93, 60, 27, 0.16);
+}
+
+.loader-balloon-bunch span::before {
+  position: absolute;
+  bottom: -5px;
+  left: calc(50% - 4px);
+  border-top: 7px solid var(--balloon-knot);
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
+  content: '';
+}
+
+.loader-balloon-bunch span::after {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 50%;
+  width: 1px;
+  height: 45px;
+  background: rgba(131, 91, 58, 0.55);
+  content: '';
+}
+
+.loader-balloon-bunch span:nth-child(1) {
+  top: 4px;
+  left: 46px;
+  --balloon-knot: #cc7458;
+  background: radial-gradient(ellipse at 30% 23%, #fff5ed 0 7%, #e7a080 38%, #c35f55 100%);
+}
+
+.loader-balloon-bunch span:nth-child(2) {
+  top: 28px;
+  left: 9px;
+  --balloon-knot: #bc8b38;
+  background: radial-gradient(ellipse at 30% 23%, #fff9e5 0 7%, #e9c675 38%, #b98837 100%);
+}
+
+.loader-balloon-bunch span:nth-child(3) {
+  top: 37px;
+  left: 82px;
+  --balloon-knot: #a67598;
+  background: radial-gradient(ellipse at 30% 23%, #fff5fb 0 7%, #d1a0c0 38%, #93617f 100%);
+}
+
+.loader-balloon-bunch span:nth-child(4) {
+  top: 64px;
+  left: 45px;
+  --balloon-knot: #d38b65;
+  background: radial-gradient(ellipse at 30% 23%, #fff5ed 0 7%, #edb28d 38%, #d27b63 100%);
+}
+
+.loading-decoration-flowers {
+  right: 3%;
+  bottom: 3%;
+  width: 76px;
+  height: 120px;
+  transform: rotate(7deg);
+  mix-blend-mode: multiply;
+  animation: loader-flower-sway 1.8s ease-in-out infinite alternate;
+}
+
+.loading-eyebrow {
+  margin: 0;
+  color: #a45f27;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.birthday-loading-card h1 {
+  max-width: 350px;
+  margin: 0;
+  color: #75420f;
+  font-size: clamp(25px, 6vw, 34px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.loading-message {
+  margin: 0;
+  color: #936b45;
+  font-size: 15px;
+}
+
+.loading-progress {
+  width: min(100%, 245px);
+  height: 8px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f2e3cf;
+}
+
+.loading-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #e4ae57, #c75a56, #e4ae57);
+  background-size: 200% 100%;
+  animation: loading-progress 950ms ease-in-out forwards, progress-shimmer 700ms linear infinite;
+}
+
+@keyframes loading-card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes loader-photo-float {
+  to {
+    transform: translateY(-7px) rotate(-2deg);
+  }
+}
+
+@keyframes loader-balloon-float {
+  to {
+    transform: translateY(-9px) rotate(4deg);
+  }
+}
+
+@keyframes loader-flower-sway {
+  to {
+    transform: translateY(-5px) rotate(11deg);
+  }
+}
+
+@keyframes loading-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes progress-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes loader-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .birthday-loading-page {
+    padding: 18px;
+  }
+
+  .birthday-loading-card {
+    min-height: 460px;
+    padding: 28px 20px;
+    border-radius: 30px;
+  }
+
+  .loading-portrait {
+    width: 128px;
+  }
+
+  .loader-balloon-bunch {
+    top: 15%;
+    right: 1%;
+  }
+
+  .loading-decoration-flowers {
+    right: 2%;
+    bottom: 3%;
+    width: 62px;
+    height: 98px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-loading-page::before,
+  .birthday-loading-page::after,
+  .birthday-loading-card,
+  .loading-portrait,
+  .loader-balloon-bunch,
+  .loading-decoration,
+  .loading-progress span {
+    animation: none;
+  }
+
+  .loading-progress span {
+    transform: scaleX(1);
+  }
+}

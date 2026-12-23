@@ -1,0 +1,415 @@
+.birthday-wish-page {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(26px, 6vw, 76px);
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 14% 17%, rgba(255, 213, 187, 0.78), transparent 33%),
+    radial-gradient(ellipse at 86% 85%, rgba(248, 218, 216, 0.7), transparent 36%),
+    linear-gradient(135deg, #fffaf5 0%, #fff1e9 50%, #fff9f2 100%);
+  color: #70400f;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.birthday-wish-page::before,
+.birthday-wish-page::after {
+  position: absolute;
+  z-index: 0;
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(182, 126, 58, 0.12);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.birthday-wish-page::before {
+  top: -190px;
+  right: -80px;
+  box-shadow: 0 0 0 30px rgba(255, 255, 255, 0.12), 0 0 0 62px rgba(255, 255, 255, 0.08);
+}
+
+.birthday-wish-page::after {
+  bottom: -210px;
+  left: -100px;
+  box-shadow: 0 0 0 32px rgba(255, 255, 255, 0.14), 0 0 0 68px rgba(255, 255, 255, 0.09);
+}
+
+.wish-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(270px, 0.86fr) minmax(370px, 1.14fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  width: min(1100px, 100%);
+}
+
+.wish-portrait {
+  position: relative;
+  display: grid;
+  min-height: 520px;
+  place-items: center;
+  isolation: isolate;
+}
+
+.wish-portrait::before {
+  position: absolute;
+  z-index: -1;
+  width: min(92%, 420px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(248, 217, 195, 0.76), rgba(248, 217, 195, 0) 69%);
+  content: '';
+}
+
+.portrait-polaroid {
+  position: relative;
+  z-index: 1;
+  width: min(84%, 360px);
+  margin: 0;
+  padding: 13px 13px 0;
+  transform: rotate(-4deg);
+  background: #fffefa;
+  box-shadow: 0 24px 52px rgba(95, 61, 21, 0.2), 0 5px 12px rgba(95, 61, 21, 0.1);
+  animation: portrait-arrive 700ms 100ms cubic-bezier(0.18, 0.75, 0.3, 1.2) both;
+}
+
+.birthday-girl-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.83;
+  object-fit: cover;
+  object-position: center 34%;
+  background: #f6e3d5;
+}
+
+.portrait-polaroid figcaption {
+  padding: 17px 8px 21px;
+  color: #895321;
+  font-family: 'Brush Script MT', 'Segoe Script', cursive;
+  font-size: clamp(25px, 3vw, 34px);
+  text-align: center;
+}
+
+.portrait-tape {
+  position: absolute;
+  z-index: 3;
+  top: -15px;
+  left: 50%;
+  width: 138px;
+  height: 36px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(255, 226, 174, 0.88);
+  box-shadow: 0 3px 8px rgba(95, 61, 21, 0.12);
+}
+
+.portrait-balloons,
+.portrait-flowers {
+  position: absolute;
+  z-index: 2;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+}
+
+.portrait-balloons {
+  top: 4%;
+  right: -12%;
+  width: clamp(84px, 7vw, 100px);
+  height: clamp(130px, 14vw, 190px);
+  transform: rotate(6deg);
+  z-index: 2;
+  animation: balloon-drift 3.3s ease-in-out infinite alternate;
+}
+
+.portrait-flowers {
+  right: -12%;
+  bottom: -1%;
+  width: clamp(85px, 7.5vw, 105px);
+  height: clamp(135px, 14vw, 190px);
+  transform: rotate(-8deg);
+  z-index: 2;
+  animation: sunflower-bob 4s ease-in-out infinite alternate;
+}
+
+.portrait-sparkle {
+  position: absolute;
+  z-index: 3;
+  color: #c48c45;
+  text-shadow: 0 2px 7px rgba(196, 140, 69, 0.23);
+  animation: sparkle-pulse 1.8s ease-in-out infinite alternate;
+}
+
+.portrait-sparkle-one {
+  top: 19%;
+  right: 9%;
+  font-size: 34px;
+}
+
+.portrait-sparkle-two {
+  bottom: 16%;
+  left: 5%;
+  font-size: 43px;
+  animation-delay: 600ms;
+}
+
+.birthday-wish-card {
+  position: relative;
+  padding: clamp(38px, 5vw, 60px) clamp(25px, 5vw, 58px) 28px;
+  overflow: hidden;
+  border: 1px solid rgba(176, 123, 59, 0.25);
+  border-radius: 9px 30px 9px 30px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.94)),
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(208, 174, 128, 0.14) 32px);
+  box-shadow: 0 25px 75px rgba(112, 64, 15, 0.15);
+  text-align: center;
+  animation: note-arrive 650ms 180ms ease-out both;
+}
+
+.birthday-wish-card::before {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(192, 146, 83, 0.25);
+  border-radius: 4px 22px 4px 22px;
+  content: '';
+  pointer-events: none;
+}
+
+.birthday-wish-card > * {
+  position: relative;
+}
+
+.wish-eyebrow {
+  margin: 0 0 14px;
+  color: #a45f27;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(12px, 1.5vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.birthday-wish-card h1 {
+  margin: 0;
+  color: #75420f;
+  font-size: clamp(40px, 5.5vw, 62px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.birthday-wish-card h1 span {
+  display: block;
+  color: #b65f53;
+  font-family: 'Brush Script MT', 'Segoe Script', cursive;
+  font-size: 1.22em;
+  font-weight: 400;
+}
+
+.wish-message {
+  max-width: 520px;
+  margin: 23px auto 0;
+  color: #775b3c;
+  font-size: clamp(16px, 1.8vw, 19px);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.wish-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 210px;
+  margin: 22px auto 14px;
+  color: #c48c45;
+}
+
+.wish-divider::before,
+.wish-divider::after {
+  height: 1px;
+  flex: 1;
+  background: #ead9c0;
+  content: '';
+}
+
+.wish-signoff {
+  margin: 0;
+  color: #875116;
+  font-size: clamp(16px, 1.8vw, 19px);
+  font-style: italic;
+}
+
+.wish-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 22px 0;
+}
+
+.wish-tags span {
+  padding: 7px 11px;
+  border: 1px solid #f0dcc0;
+  border-radius: 999px;
+  background: #fff7ea;
+  color: #93602a;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+}
+
+.wish-footer {
+  margin: 0;
+  color: #946b43;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.wish-footer span {
+  padding-left: 4px;
+  color: #c75a56;
+}
+
+@keyframes portrait-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-9deg) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-4deg) scale(1);
+  }
+}
+
+@keyframes note-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes balloon-drift {
+  to {
+    transform: translateY(-9px) rotate(10deg);
+  }
+}
+
+@keyframes sunflower-bob {
+  to {
+    transform: translateY(-5px) rotate(-12deg);
+  }
+}
+
+@keyframes sparkle-pulse {
+  to {
+    opacity: 0.55;
+    transform: scale(0.82) rotate(18deg);
+  }
+}
+
+@media (max-width: 800px) {
+  .birthday-wish-page {
+    padding: 30px 18px 48px;
+    overflow: auto;
+  }
+
+  .wish-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: min(520px, 100%);
+  }
+
+  .wish-portrait {
+    min-height: 400px;
+  }
+
+  .portrait-polaroid {
+    width: min(62%, 290px);
+  }
+
+  .portrait-balloons {
+    top: 0;
+    right: -2%;
+    width: clamp(66px, 18vw, 90px);
+    height: clamp(110px, 28vw, 145px);
+  }
+
+  .portrait-flowers {
+    right: -2%;
+    bottom: -2%;
+    width: clamp(68px, 19vw, 92px);
+    height: clamp(112px, 30vw, 150px);
+  }
+
+  .portrait-sparkle-one {
+    right: 13%;
+  }
+
+  .birthday-wish-card {
+    padding: 44px 27px 24px;
+  }
+
+  .birthday-wish-card h1 {
+    font-size: clamp(40px, 9vw, 55px);
+  }
+
+  .wish-message {
+    line-height: 1.65;
+  }
+}
+
+@media (max-width: 380px) {
+  .birthday-wish-page {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .wish-portrait {
+    min-height: 350px;
+  }
+
+  .portrait-polaroid {
+    width: min(57%, 260px);
+  }
+
+  .portrait-balloons {
+    right: 0;
+    width: 56px;
+    height: 100px;
+  }
+
+  .portrait-flowers {
+    right: 0;
+    width: 60px;
+    height: 105px;
+  }
+
+  .birthday-wish-card {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .wish-tags span {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-polaroid,
+  .birthday-wish-card,
+  .portrait-balloons,
+  .portrait-flowers,
+  .portrait-sparkle {
+    animation: none;
+  }
+}
