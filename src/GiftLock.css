@@ -67,65 +67,28 @@
   box-shadow: 0 2px 5px rgba(95, 61, 21, 0.1);
 }
 
-.balloon-cluster {
+.birthday-decoration {
   position: absolute;
   z-index: 2;
-  top: 5%;
-  left: 4%;
-  width: 115px;
-  height: 200px;
-  transform: rotate(-9deg);
+  width: 150px;
+  height: 230px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
 }
 
-.balloon {
-  position: absolute;
-  width: 42px;
-  height: 54px;
-  border-radius: 50% 50% 46% 46%;
-  background: radial-gradient(ellipse at 30% 25%, #fff9e9 0 7%, #d1b37f 29%, #986223 77%);
-  box-shadow: inset -5px -3px 9px rgba(71, 42, 9, 0.25), 0 4px 8px rgba(71, 42, 9, 0.12);
+.birthday-balloons {
+  top: 2%;
+  left: -2%;
+  transform: rotate(-7deg);
 }
 
-.balloon::after {
-  position: absolute;
-  bottom: -38px;
-  left: 50%;
-  width: 1px;
-  height: 38px;
-  background: rgba(126, 91, 43, 0.55);
-  content: '';
-}
-
-.balloon-one {
-  top: 4px;
-  left: 54px;
-}
-
-.balloon-two {
-  top: 42px;
-  left: 20px;
-  background: radial-gradient(ellipse at 30% 25%, #fff 0 7%, #ded7c7 33%, #968771 82%);
-}
-
-.balloon-three {
-  top: 85px;
-  left: 54px;
-}
-
-.balloon-four {
-  top: 124px;
-  left: 12px;
-  background: radial-gradient(ellipse at 30% 25%, #fff 0 7%, #ded7c7 33%, #968771 82%);
-}
-
-.celebration-glasses {
-  position: absolute;
-  right: 5%;
-  bottom: 3%;
-  z-index: 2;
-  font-family: sans-serif;
-  font-size: clamp(50px, 7vw, 76px);
-  filter: drop-shadow(0 5px 4px rgba(104, 64, 14, 0.18));
+.birthday-flowers {
+  right: -3%;
+  bottom: -2%;
+  width: 168px;
+  height: 228px;
+  transform: rotate(10deg);
 }
 
 .passcode-panel {
@@ -295,17 +258,19 @@
     height: 31px;
   }
 
-  .balloon-cluster {
-    top: 6%;
-    left: 0;
-    transform: scale(0.82) rotate(-9deg);
-    transform-origin: top left;
+  .birthday-decoration {
+    width: 100px;
+    height: 160px;
   }
 
-  .celebration-glasses {
-    right: 2%;
-    bottom: 0;
-    font-size: 54px;
+  .birthday-balloons {
+    top: 0;
+    left: -4%;
+  }
+
+  .birthday-flowers {
+    right: -3%;
+    bottom: -3%;
   }
 
   .passcode-panel h1 {
@@ -355,9 +320,9 @@
     padding-left: 14px;
   }
 
-  .balloon-cluster {
-    left: -5px;
-    transform: scale(0.68) rotate(-9deg);
+  .birthday-decoration {
+    width: 84px;
+    height: 138px;
   }
 }
 

@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import heartBalloons from '../assets/image (22).png'
+import driedFlowers from '../assets/image (3).png'
 import './GiftLock.css'
 
 const PASSCODE = '1111'
@@ -97,12 +99,7 @@ function GiftLock() {
     <main className="gift-lock-page" onKeyDown={handleKeyDown}>
       <div className="gift-lock-layout">
         <section className="birthday-photo" aria-label="Birthday photo">
-          <div className="balloon-cluster" aria-hidden="true">
-            <span className="balloon balloon-one" />
-            <span className="balloon balloon-two" />
-            <span className="balloon balloon-three" />
-            <span className="balloon balloon-four" />
-          </div>
+          <img className="birthday-decoration birthday-balloons" src={heartBalloons} alt="" aria-hidden="true" />
           <div className="polaroid">
             <span className="photo-tape" aria-hidden="true" />
             <img
@@ -113,9 +110,7 @@ function GiftLock() {
             />
             <p className="polaroid-caption">It’s your special day!</p>
           </div>
-          <span className="celebration-glasses" aria-hidden="true">
-            🥂
-          </span>
+          <img className="birthday-decoration birthday-flowers" src={driedFlowers} alt="" aria-hidden="true" />
         </section>
 
         <section className="passcode-panel" aria-labelledby="passcode-title">
